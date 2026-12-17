@@ -76,3 +76,33 @@ def is_armstrong(n: int) -> bool:
     digits = str(n)
     power = len(digits)
     return sum(int(digit) ** power for digit in digits) == n
+
+
+def fibonacci_sequence(n: int) -> list[int]:
+    """Return the first ``n`` Fibonacci numbers, starting with zero.
+
+    Args:
+        n: Number of values to generate, from 1 through 1000.
+
+    Returns:
+        A list beginning ``0, 1, 1, 2, 3, 5`` and containing ``n`` values.
+
+    Raises:
+        ValueError: If ``n`` is not an integer between 1 and 1000.
+    """
+    if (
+        not isinstance(n, int)
+        or isinstance(n, bool)
+        or n < 1
+        or n > 1000
+    ):
+        raise ValueError(
+            f"Error: n must be an integer between 1 and 1000, got {n!r}"
+        )
+
+    sequence = []
+    current, following = 0, 1
+    for _ in range(n):
+        sequence.append(current)
+        current, following = following, current + following
+    return sequence

@@ -286,6 +286,11 @@ def run_collatz(args: argparse.Namespace) -> None:
     print(" ".join(str(value) for value in numbers.collatz_sequence(args.n)))
 
 
+def run_fibonacci(args: argparse.Namespace) -> None:
+    """Print the first n Fibonacci numbers."""
+    print(" ".join(str(value) for value in numbers.fibonacci_sequence(args.n)))
+
+
 def run_morse(args: argparse.Namespace) -> None:
     try:
         if args.decode:
@@ -321,6 +326,7 @@ COMMAND_DESCRIPTIONS = {
     "convert": "convert units",
     "days-until": "count the days until a date",
     "dice": "roll dice using NdM notation",
+    "fibonacci": "print the first n Fibonacci numbers",
     "fizzbuzz": "print FizzBuzz sequence up to n",
     "gcd": "greatest common divisor and least common multiple of two numbers",
     "hash": "print the hash of a text",
@@ -410,6 +416,7 @@ COMMAND_TABLE = {
     "coin": run_coin,
     "dice": run_dice,
     "bmi": run_bmi,
+    "fibonacci": run_fibonacci,
     "fizzbuzz": run_fizzbuzz,
     "gcd": run_gcd,
     "collatz": run_collatz,
@@ -583,6 +590,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     fb = sub.add_parser("fizzbuzz", help="print FizzBuzz sequence up to n")
     fb.add_argument("n", type=int, help="upper limit (must be at least 1)")
+
+    fibonacci_parser = sub.add_parser(
+        "fibonacci", help="print the first n Fibonacci numbers"
+    )
+    fibonacci_parser.add_argument("n", type=int, help="number of values (1-1000)")
 
     gcd_parser = sub.add_parser(
         "gcd", help="greatest common divisor and least common multiple of two numbers"
